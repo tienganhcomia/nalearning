@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happiness and a Meaningful Life – Deep Thinking Conversations</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Be Vietnam Pro for clear Vietnamese diacritics & kid-friendly readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Be Vietnam Pro', 'sans-serif'],
+            body: ['Be Vietnam Pro', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -5px rgba(56, 189, 248, 0.16), 0 4px 10px -2px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: linear-gradient(135deg, #EFF8FF 0%, #FFFBEB 50%, #F0FDF4 100%);
+      min-height: 100vh;
+      color: #1E293B;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+    }
+
+    .btn-bouncy {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+    .btn-bouncy:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .btn-bouncy:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    /* Active speaking highlight */
+    .speaking-active {
+      border-color: #F59E0B !important;
+      background: linear-gradient(to right, #FFFBEB, #FEF3C7) !important;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.35), 0 12px 24px -6px rgba(245, 158, 11, 0.25) !important;
+      transform: scale(1.01);
+      transition: all 0.3s ease;
+    }
+
+    /* Flashcard flip effect */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BAE6FD;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7DD3FC;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900 pb-16">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-content" class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl font-bold flex items-center gap-3 text-base">
+      <span id="toast-icon" class="text-xl">✨</span>
+      <span id="toast-msg">Message</span>
+    </div>
+  </div>
+
+  <!-- Top Header & Progress Wizard -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+      <!-- Title Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center text-2xl shadow-md border-2 border-white">
+            🌈
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 tracking-tight leading-tight">
+              Happiness & a Meaningful Life
+            </h1>
+            <p class="text-xs sm:text-sm font-bold text-sky-600 uppercase tracking-wider">
+              Deep Thinking Conversations • Age 8 Explorer
+            </p>
+          </div>
+        </div>
+
+        <!-- Star / Points Counter -->
+        <div class="flex items-center gap-2 bg-amber-50 border-2 border-amber-300 px-4 py-2 rounded-2xl shadow-sm">
+          <span class="text-xl">⭐</span>
+          <div>
+            <div class="text-[11px] font-extrabold text-amber-700 uppercase leading-none">Thinker Stars</div>
+            <div id="total-stars" class="text-lg font-display font-bold text-amber-600 leading-tight">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Step Progress Navigation -->
+      <nav aria-label="Learning Steps" class="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+        <button onclick="switchStep(1)" id="tab-1" class="step-tab btn-bouncy flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 px-1.5 sm:px-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all">
+          <span class="text-base sm:text-lg">📖</span>
+          <span class="truncate">1. Read & Listen</span>
+        </button>
+        <button onclick="switchStep(2)" id="tab-2" class="step-tab btn-bouncy flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 px-1.5 sm:px-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all">
+          <span class="text-base sm:text-lg">🌟</span>
+          <span class="truncate">2. Word Power</span>
+        </button>
+        <button onclick="switchStep(3)" id="tab-3" class="step-tab btn-bouncy flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 px-1.5 sm:px-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all">
+          <span class="text-base sm:text-lg">🧠</span>
+          <span class="truncate">3. Brain Check</span>
+        </button>
+        <button onclick="switchStep(4)" id="tab-4" class="step-tab btn-bouncy flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 px-1.5 sm:px-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all">
+          <span class="text-base sm:text-lg">🔄</span>
+          <span class="truncate">4. Bridge Builder</span>
+        </button>
+        <button onclick="switchStep(5)" id="tab-5" class="step-tab btn-bouncy flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 px-1.5 sm:px-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all">
+          <span class="text-base sm:text-lg">🤖</span>
+          <span class="truncate">5. AI Buddy</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8">
+
+    <!-- ========================================================= -->
+    <!-- STEP 1: READ & LISTEN (READ ALOUD FIRST)                   -->
+    <!-- ========================================================= -->
+    <section id="step-1" class="step-section space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-sky-200 shadow-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-sky-100 text-sky-700 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+              STEP 1 OF 5 • LISTEN & FOLLOW ALONG
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+              🌈 Big Questions About Happiness & a Meaningful Life
+            </h2>
+            <p class="text-slate-600 font-medium mt-1 text-base sm:text-lg">
+              Press <strong class="text-sky-600">Read All Aloud</strong> to listen to all 10 conversations, or tap <strong class="text-amber-600">Listen</strong> on any Question or Answer!
+            </p>
+          </div>
+
+          <!-- Audio Control Panel -->
+          <div class="flex flex-wrap items-center gap-2 bg-sky-50 p-3 rounded-2xl border-2 border-sky-200 shrink-0">
+            <button id="btn-read-all" onclick="startReadAll()" class="btn-bouncy bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 text-sm sm:text-base">
+              <span>▶️</span>
+              <span>Read All Aloud</span>
+            </button>
+            <button id="btn-pause-resume" onclick="togglePauseSpeech()" disabled class="btn-bouncy bg-amber-400 hover:bg-amber-500 disabled:opacity-40 text-slate-900 font-bold px-3.5 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 text-sm sm:text-base">
+              <span id="pause-icon">⏸️</span>
+              <span id="pause-label">Pause</span>
+            </button>
+            <button id="btn-stop-speech" onclick="stopSpeech()" disabled class="btn-bouncy bg-rose-500 hover:bg-rose-600 disabled:opacity-40 text-white font-bold px-3.5 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 text-sm sm:text-base">
+              <span>⏹️</span>
+              <span>Stop</span>
+            </button>
+            <button id="btn-speed" onclick="toggleSpeechSpeed()" class="btn-bouncy bg-white hover:bg-sky-100 text-sky-700 border-2 border-sky-300 font-extrabold px-3 py-2 rounded-xl text-xs sm:text-sm">
+              🐢 Speed: <span id="speed-label">1.0x Normal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Now Reading Banner -->
+        <div id="now-reading-bar" class="hidden mt-4 bg-amber-100 border-2 border-amber-300 rounded-2xl px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2 text-amber-900 font-bold text-sm sm:text-base">
+            <span class="animate-bounce text-xl">🔊</span>
+            <span id="now-reading-text">Reading Conversation #1...</span>
+          </div>
+          <span class="text-xs font-extrabold uppercase tracking-wider bg-amber-300 text-amber-950 px-2.5 py-1 rounded-full">Live Highlight</span>
+        </div>
+      </div>
+
+      <!-- 10 Conversation Cards Container -->
+      <div id="conversations-list" class="space-y-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Next Step Footer CTA -->
+      <div class="flex justify-end pt-2">
+        <button onclick="completeStepAndGo(1, 2)" class="btn-bouncy bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white font-display font-bold text-lg sm:text-xl px-7 py-4 rounded-2xl shadow-lg flex items-center gap-3">
+          <span>I've Read & Listened! Go to Word Power</span>
+          <span>🌟 ➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 2: WORD POWER (28 B1 + B2 VOCABULARY & EXERCISE)      -->
+    <!-- ========================================================= -->
+    <section id="step-2" class="step-section hidden space-y-8">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-amber-200 shadow-card">
+        <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+          STEP 2 OF 5 • 28 B1 & B2 SUPER WORDS & PHRASES
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+          🌟 Word Power: English & Vietnamese Lab
+        </h2>
+        <p class="text-slate-600 font-medium mt-1 text-base sm:text-lg">
+          Explore <strong class="text-amber-600">28 B1 & B2 words and phrases</strong> from the story! Filter by level, tap any card to hear it and flip for its English + Vietnamese explanation, then take the <strong class="text-emerald-600">15-Question Word Challenge</strong>!
+        </p>
+      </div>
+
+      <!-- Part A: Interactive Flashcard Word Bank -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+            <span>🃏</span>
+            <span>Power Words & Phrases (<span id="vocab-visible-count">28</span> shown)</span>
+          </h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-amber-200 shadow-sm">
+              <button onclick="filterVocab('ALL')" id="vfilter-ALL" class="vfilter-btn bg-amber-400 text-slate-900 font-extrabold text-xs px-3 py-1.5 rounded-xl transition-all">
+                All (28)
+              </button>
+              <button onclick="filterVocab('B1')" id="vfilter-B1" class="vfilter-btn text-slate-600 hover:bg-amber-50 font-bold text-xs px-3 py-1.5 rounded-xl transition-all">
+                B1 Words
+              </button>
+              <button onclick="filterVocab('B2')" id="vfilter-B2" class="vfilter-btn text-slate-600 hover:bg-amber-50 font-bold text-xs px-3 py-1.5 rounded-xl transition-all">
+                B2 Words
+              </button>
+              <button onclick="filterVocab('PHRASE')" id="vfilter-PHRASE" class="vfilter-btn text-slate-600 hover:bg-amber-50 font-bold text-xs px-3 py-1.5 rounded-xl transition-all">
+                Phrases
+              </button>
+            </div>
+            <button onclick="flipAllCards()" class="btn-bouncy bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-amber-300">
+              🔄 Flip All
+            </button>
+          </div>
+        </div>
+
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Part B: Interactive Vocabulary Quiz -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-emerald-200 shadow-card space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+              <span>🎯</span>
+              <span>Word Power Match Challenge</span>
+            </h3>
+            <p class="text-slate-600 text-sm sm:text-base font-medium">
+              Pick the best B1/B2 word or phrase for each clue!
+            </p>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-300 px-4 py-2 rounded-2xl font-bold text-emerald-700">
+            Score: <span id="vocab-score">0</span> / <span id="vocab-total">15</span>
+          </div>
+        </div>
+
+        <div id="vocab-quiz-container" class="space-y-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button onclick="switchStep(1)" class="btn-bouncy bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-300 font-bold px-5 py-3 rounded-2xl">
+          ⬅️ Back to Read & Listen
+        </button>
+        <button onclick="completeStepAndGo(2, 3)" class="btn-bouncy bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-display font-bold text-lg sm:text-xl px-7 py-4 rounded-2xl shadow-lg flex items-center gap-3">
+          <span>Next: Brain Check Quiz</span>
+          <span>🧠 ➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 3: COMPREHENSION QUIZ (BRAIN CHECK)                  -->
+    <!-- ========================================================= -->
+    <section id="step-3" class="step-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-indigo-200 shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-indigo-100 text-indigo-700 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+              STEP 3 OF 5 • READING COMPREHENSION
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+              🧠 Brain Check: Big Ideas Quiz
+            </h2>
+            <p class="text-slate-600 font-medium mt-1 text-base sm:text-lg">
+              Answer 10 fun questions—one for each conversation—to show how deeply you understood the ideas!
+            </p>
+          </div>
+          <div class="bg-indigo-50 border-2 border-indigo-300 px-5 py-3 rounded-2xl text-center shrink-0">
+            <div class="text-xs font-extrabold text-indigo-500 uppercase">Brain Score</div>
+            <div class="text-2xl font-display font-bold text-indigo-600">
+              <span id="comp-score">0</span> / <span id="comp-total">10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Comprehension Questions Container -->
+      <div id="comp-quiz-container" class="space-y-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button onclick="switchStep(2)" class="btn-bouncy bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-300 font-bold px-5 py-3 rounded-2xl">
+          ⬅️ Back to Word Power
+        </button>
+        <button onclick="completeStepAndGo(3, 4)" class="btn-bouncy bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-display font-bold text-lg sm:text-xl px-7 py-4 rounded-2xl shadow-lg flex items-center gap-3">
+          <span>Next: Bridge Builder Translation</span>
+          <span>🔄 ➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 4: BRIDGE BUILDER (FULL VIETNAMESE TO ENGLISH)       -->
+    <!-- ========================================================= -->
+    <section id="step-4" class="step-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-rose-200 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-rose-100 text-rose-700 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+              STEP 4 OF 5 • 100% FULL TRANSLATION PRACTICE (ALL 10 Q&As)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+              🔄 Bridge Builder: Translate Every Sentence (Viet ➔ Eng)
+            </h2>
+            <p class="text-slate-600 font-medium mt-1 text-base sm:text-lg">
+              Translate <strong class="text-rose-600">every single Question and Answer sentence</strong> across all 10 topics! Use <strong class="text-sky-600">🧩 Word Tile Builder</strong> (tap words to build) or <strong class="text-indigo-600">✍️ Type Sentence</strong>!
+            </p>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 px-5 py-3 rounded-2xl text-center shrink-0">
+            <div class="text-xs font-extrabold text-rose-500 uppercase">Sentences Built</div>
+            <div class="text-2xl font-display font-bold text-rose-600">
+              <span id="trans-score">0</span> / <span id="trans-total">60</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topic Selector Pills (Topics 1 to 10 + All) -->
+        <div class="pt-2 border-t-2 border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              Choose Conversation (#1 – #10 or All Sentences):
+            </span>
+            <span id="topic-progress-label" class="text-xs font-extrabold text-emerald-600">
+              Topic 1 • 0/6 sentences done
+            </span>
+          </div>
+          <div id="trans-topic-pills" class="grid grid-cols-4 sm:grid-cols-11 gap-1.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Topic Translation Cards Container -->
+      <div id="translation-container" class="space-y-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Next / Prev Topic Switcher inside Step 4 -->
+      <div id="topic-nav-footer" class="flex items-center justify-between bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-4">
+        <button id="btn-prev-topic" onclick="changeTransTopic(-1)" class="btn-bouncy bg-white hover:bg-rose-100 disabled:opacity-40 text-rose-800 border border-rose-300 font-bold px-4 py-2.5 rounded-xl text-sm">
+          ⬅️ Previous Topic
+        </button>
+        <span id="bottom-topic-indicator" class="font-display font-bold text-rose-900 text-sm sm:text-base">
+          Topic 1 of 10
+        </span>
+        <button id="btn-next-topic" onclick="changeTransTopic(1)" class="btn-bouncy bg-rose-500 hover:bg-rose-600 disabled:opacity-40 text-white font-bold px-4 py-2.5 rounded-xl text-sm">
+          Next Topic ➡️
+        </button>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button onclick="switchStep(3)" class="btn-bouncy bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-300 font-bold px-5 py-3 rounded-2xl">
+          ⬅️ Back to Brain Check
+        </button>
+        <button onclick="completeStepAndGo(4, 5)" class="btn-bouncy bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-display font-bold text-lg sm:text-xl px-7 py-4 rounded-2xl shadow-lg flex items-center gap-3">
+          <span>Finish & Meet AI Chat Buddy!</span>
+          <span>🤖 🎉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 5: AI CHAT BUDDY (CONCLUSION & COPYABLE PROMPT)      -->
+    <!-- ========================================================= -->
+    <section id="step-5" class="step-section hidden space-y-6">
+      <!-- Celebratory Hero Card -->
+      <div class="bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white rounded-3xl p-6 sm:p-9 shadow-xl relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-extrabold mb-3">
+            <span>🎓</span>
+            <span>MISSION COMPLETE • JOY & MEANING EXPLORER BADGE!</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold leading-tight">
+            Awesome Job, Happiness Explorer! 🌻
+          </h2>
+          <p class="text-white/95 text-base sm:text-lg font-semibold mt-3 leading-relaxed">
+            You listened to 10 deep conversations about happiness and a meaningful life, mastered 28 B1 & B2 English-Vietnamese power words & phrases, passed the Brain Check quiz, and practiced translating every single sentence!
+          </p>
+          <div class="mt-5 inline-flex items-center gap-3 bg-white text-slate-900 font-display font-bold px-5 py-2.5 rounded-2xl shadow-md text-lg">
+            <span>⭐ Total Stars Earned:</span>
+            <span id="final-stars-display" class="text-2xl text-amber-600">0</span>
+          </div>
+        </div>
+        <div class="hidden md:block absolute right-8 bottom-4 text-8xl opacity-25 select-none">
+          🌈🌻
+        </div>
+      </div>
+
+      <!-- Copyable AI Prompt Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border-4 border-emerald-300 shadow-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
+              <span>🤖</span>
+              <span>Chat With Your AI Thinking Buddy!</span>
+            </h3>
+            <p class="text-slate-600 font-medium mt-1 text-base">
+              Want to keep exploring gratitude, small everyday joys, helping others, and what makes life meaningful? Copy this prompt and paste it into Gemini or ChatGPT!
+            </p>
+          </div>
+
+          <button id="btn-copy-prompt" onclick="copyAIPrompt()" class="btn-bouncy bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg px-6 py-4 rounded-2xl shadow-md flex items-center justify-center gap-2 shrink-0">
+            <span id="copy-icon">📋</span>
+            <span id="copy-text">Copy Prompt for AI Chat Buddy 📋</span>
+          </button>
+        </div>
+
+        <!-- Prompt Preview Box -->
+        <div class="relative">
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6 font-mono text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap select-all" id="ai-prompt-box">Hi! I am an 8-year-old kid who just finished reading and practicing 10 deep-thinking conversations about "Happiness and a Meaningful Life".
+
+Please be my friendly, encouraging AI Thinking Buddy! Here is how I would love for us to chat:
+1. Ask me ONE fun, deep-thinking question at a time about happiness and a meaningful life — such as gratitude, whether happiness is a choice, material things vs. relationships, realistic expectations, or small everyday joys.
+2. Keep your replies warm, playful, and easy for an 8-year-old native/bilingual English speaker to enjoy (around 3-4 short sentences).
+3. Gently encourage me to use some of the new B1 & B2 words and phrases I just learned, like: "meaningful", "grateful", "material possessions", "realistic", "adapt", "empathy", "appreciate", and "everyday moments".
+4. Celebrate my ideas and ask follow-up questions that help me think even deeper!
+
+Ready? Please greet me warmly and ask me our very first deep-thinking question!</div>
+        </div>
+
+        <!-- Copy Confirmation Banner -->
+        <div id="copy-success-banner" class="hidden bg-emerald-100 border-2 border-emerald-400 text-emerald-900 font-bold px-5 py-3.5 rounded-2xl flex items-center justify-between">
+          <div class="flex items-center gap-2.5 text-base">
+            <span class="text-2xl">🎉</span>
+            <span>Copied! Ready to paste into your AI chat!</span>
+          </div>
+          <span class="text-xs uppercase font-extrabold bg-emerald-300 px-3 py-1 rounded-full">Copied ✓</span>
+        </div>
+
+        <!-- Quick Word Checklist to Use in Chat -->
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+          <h4 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2">
+            <span>🎒</span>
+            <span>Your Mastered B1/B2 Word Backpack (Tap any word to hear it before you chat!):</span>
+          </h4>
+          <div id="word-backpack-pills" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button onclick="switchStep(4)" class="btn-bouncy bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-300 font-bold px-5 py-3 rounded-2xl">
+          ⬅️ Back to Bridge Builder
+        </button>
+        <button onclick="switchStep(1)" class="btn-bouncy bg-sky-100 hover:bg-sky-200 text-sky-800 border-2 border-sky-300 font-bold px-5 py-3 rounded-2xl">
+          🔄 Review Story From Start
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & DATA                       -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. ALL 10 EXACT CONVERSATIONS (WORD-FOR-WORD)
+    // ---------------------------------------------------------
+    const CONVERSATIONS = [
+      {
+        id: 1,
+        emoji: "🏡",
+        q: "What do you think is the key to a happy life?",
+        a: "I think the key to a happy life is having meaningful relationships, feeling grateful and finding things that make life enjoyable. Being successful or having lots of money might make life more comfortable, but they don't always bring happiness. For example, spending time with people who understand and support you can be much more valuable than buying expensive things. In my opinion, happiness comes from appreciating what you have rather than constantly wishing for more."
+      },
+      {
+        id: 2,
+        emoji: "💭",
+        q: "Do you think being happy is a choice, or does it depend on what happens to us?",
+        a: "I believe it's a combination of both. We cannot control everything that happens in our lives, but we can often choose how we respond to different situations. For example, if I fail a test, I can either focus on my disappointment or think about what I can do better next time. However, I don't think people should force themselves to feel happy all the time. It's perfectly normal to feel sad, worried or frustrated sometimes."
+      },
+      {
+        id: 3,
+        emoji: "🎁",
+        q: "Can someone have everything they want and still feel unhappy?",
+        a: "Absolutely! Having everything you want doesn't necessarily mean that you feel satisfied with your life. Some people have expensive toys, beautiful houses and exciting holidays, but they might still feel lonely or unappreciated. I think this happens because material possessions cannot replace love, friendship or emotional support. Sometimes, people become so focused on getting more things that they forget to enjoy what they already have."
+      },
+      {
+        id: 4,
+        emoji: "🧠",
+        q: "Is happiness more about what you have or how you think?",
+        a: "I think happiness has more to do with how you think than what you own. Two people might have exactly the same things but feel completely differently about their lives. One person might constantly compare themselves with others, while the other feels grateful for what they have. For example, instead of complaining about having an ordinary bicycle, someone could appreciate being able to ride it with their friends. A positive attitude can completely change the way we experience everyday life."
+      },
+      {
+        id: 5,
+        emoji: "🌱",
+        q: "Do you think people are happier when they have fewer expectations?",
+        a: "To some extent, yes. When people expect everything to be perfect, they often become disappointed when things don't happen as planned. For example, if I expect to win every competition, I might feel terrible whenever someone performs better than me. However, I don't think having expectations is necessarily a bad thing. Goals give us something to work towards. The important thing is to have realistic expectations and understand that success doesn't always happen immediately."
+      },
+      {
+        id: 6,
+        emoji: "🌧️",
+        q: "Can difficult experiences sometimes make people appreciate life more?",
+        a: "Definitely! Difficult experiences can teach us important lessons and help us understand what really matters. For example, when a child moves to a new school, they might initially find it difficult to make friends. However, once they become comfortable and build new friendships, they may appreciate those relationships even more. I think challenges can help us become more understanding, patient and grateful. Sometimes, we don't realise how valuable something is until we experience a change in our lives."
+      },
+      {
+        id: 7,
+        emoji: "🌤️",
+        q: "Is it possible to be happy even when things don't go according to plan?",
+        a: "Of course! I think being able to adapt to unexpected situations is an important life skill. For example, imagine planning a picnic with your family, but it starts raining heavily. Instead of feeling disappointed for the entire day, you could stay indoors, play board games and enjoy some time together. The day might be different from what you originally imagined, but it can still be wonderful. I believe happiness doesn't depend on everything going perfectly."
+      },
+      {
+        id: 8,
+        emoji: "🌍",
+        q: "Do you think happiness means something different to different people?",
+        a: "Absolutely! Everyone has different interests, personalities and priorities, so happiness doesn't mean exactly the same thing to everyone. For example, one person might feel happiest when travelling to exciting places, while another might prefer spending a quiet afternoon reading a book. Some people enjoy being surrounded by lots of friends, whereas others prefer having a few close relationships. I don't think there is one correct definition of happiness because everyone has their own idea of a meaningful life."
+      },
+      {
+        id: 9,
+        emoji: "❤️",
+        q: "Can helping other people make us happier than helping ourselves?",
+        a: "I think helping others can sometimes bring us even more happiness than doing something for ourselves. When we help someone, we know that our actions have made a positive difference in their life. For example, helping a classmate understand a difficult lesson might make them feel more confident, and it can make us feel proud and useful too. It also teaches us kindness and empathy. However, I believe looking after ourselves is important as well because our own happiness matters too."
+      },
+      {
+        id: 10,
+        emoji: "🌻",
+        q: "Is it better to enjoy small everyday moments or look forward to big exciting events?",
+        a: "I would say enjoying small everyday moments is more important. Big events like birthdays, holidays and school trips are exciting, but they don't happen very often. If we spend all our time waiting for something special, we might miss the happiness that already exists in our daily lives. For example, having breakfast with our family, laughing with friends or enjoying our favourite book can make an ordinary day feel special. I think a happy life is not made up of a few unforgettable events, but of many little moments that we learn to appreciate."
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. 28 B1 & B2 VOCABULARY WORDS & PHRASES (ENGLISH + VIET)
+    // ---------------------------------------------------------
+    const VOCAB_WORDS = [
+      {
+        word: "meaningful",
+        level: "B1",
+        isPhrase: false,
+        qNum: 1,
+        enDef: "Having a clear purpose, deep value, or importance in your life.",
+        viDef: "Ý nghĩa, sâu sắc, đáng trân trọng",
+        example: "I think the key to a happy life is having meaningful relationships, feeling grateful and finding things that make life enjoyable."
+      },
+      {
+        word: "grateful",
+        level: "B1",
+        isPhrase: false,
+        qNum: 1,
+        enDef: "Feeling thankful and warm inside for the good things and people you have.",
+        viDef: "Biết ơn, trân trọng",
+        example: "In my opinion, happiness comes from appreciating what you have rather than constantly wishing for more."
+      },
+      {
+        word: "appreciate",
+        level: "B1",
+        isPhrase: false,
+        qNum: 1,
+        enDef: "To recognize how good, helpful, or special something or someone is.",
+        viDef: "Trân trọng, cảm kích",
+        example: "Happiness comes from appreciating what you have rather than constantly wishing for more."
+      },
+      {
+        word: "disappointment",
+        level: "B1",
+        isPhrase: false,
+        qNum: 2,
+        enDef: "A sad or let-down feeling when something does not turn out as hoped.",
+        viDef: "Sự thất vọng",
+        example: "If I fail a test, I can either focus on my disappointment or think about what I can do better next time."
+      },
+      {
+        word: "frustrated",
+        level: "B1",
+        isPhrase: false,
+        qNum: 2,
+        enDef: "Feeling annoyed or stuck when something stops you from succeeding easily.",
+        viDef: "Bực bội, nản lòng, ấm ức",
+        example: "It's perfectly normal to feel sad, worried or frustrated sometimes."
+      },
+      {
+        word: "satisfied",
+        level: "B1",
+        isPhrase: false,
+        qNum: 3,
+        enDef: "Feeling pleased and content because you have enough of what you need.",
+        viDef: "Hài lòng, thỏa mãn",
+        example: "Having everything you want doesn't necessarily mean that you feel satisfied with your life."
+      },
+      {
+        word: "material possessions",
+        level: "B2",
+        isPhrase: true,
+        qNum: 3,
+        enDef: "Physical things you own, such as gadgets, clothes, toys, or houses.",
+        viDef: "Tài sản vật chất, đồ đạc sở hữu",
+        example: "I think this happens because material possessions cannot replace love, friendship or emotional support."
+      },
+      {
+        word: "emotional support",
+        level: "B2",
+        isPhrase: true,
+        qNum: 3,
+        enDef: "Care, comfort, and encouragement from people when you have tough feelings.",
+        viDef: "Sự hỗ trợ tinh thần, động viên cảm xúc",
+        example: "Material possessions cannot replace love, friendship or emotional support."
+      },
+      {
+        word: "compare yourself with",
+        level: "B1",
+        isPhrase: true,
+        qNum: 4,
+        enDef: "Looking at what others have or do and measuring yourself against them.",
+        viDef: "So sánh bản thân với người khác",
+        example: "One person might constantly compare themselves with others, while the other feels grateful for what they have."
+      },
+      {
+        word: "attitude",
+        level: "B1",
+        isPhrase: false,
+        qNum: 4,
+        enDef: "The way you think and feel about things in everyday life.",
+        viDef: "Thái độ, cách nhìn nhận",
+        example: "A positive attitude can completely change the way we experience everyday life."
+      },
+      {
+        word: "to some extent",
+        level: "B2",
+        isPhrase: true,
+        qNum: 5,
+        enDef: "Partly true or true up to a point, rather than completely true.",
+        viDef: "Ở một mức độ nào đó, phần nào",
+        example: "To some extent, yes."
+      },
+      {
+        word: "expectations",
+        level: "B1",
+        isPhrase: false,
+        qNum: 5,
+        enDef: "What you hope or believe will happen in the future.",
+        viDef: "Kỳ vọng, sự mong đợi",
+        example: "The important thing is to have realistic expectations and understand that success doesn't always happen immediately."
+      },
+      {
+        word: "realistic",
+        level: "B1",
+        isPhrase: false,
+        qNum: 5,
+        enDef: "Sensible and matching what can truly happen in real life.",
+        viDef: "Thực tế, sát với thực tế",
+        example: "The important thing is to have realistic expectations and understand that success doesn't always happen immediately."
+      },
+      {
+        word: "initially",
+        level: "B2",
+        isPhrase: false,
+        qNum: 6,
+        enDef: "At the very beginning or start of a new situation.",
+        viDef: "Ban đầu, lúc mới bắt đầu",
+        example: "When a child moves to a new school, they might initially find it difficult to make friends."
+      },
+      {
+        word: "patient",
+        level: "B1",
+        isPhrase: false,
+        qNum: 6,
+        enDef: "Able to wait calmly without getting upset when things take time.",
+        viDef: "Kiên nhẫn, nhẫn nại",
+        example: "I think challenges can help us become more understanding, patient and grateful."
+      },
+      {
+        word: "adapt",
+        level: "B2",
+        isPhrase: false,
+        qNum: 7,
+        enDef: "To change your plans or actions smoothly when conditions change.",
+        viDef: "Thích nghi, điều chỉnh cho phù hợp",
+        example: "I think being able to adapt to unexpected situations is an important life skill."
+      },
+      {
+        word: "unexpected",
+        level: "B1",
+        isPhrase: false,
+        qNum: 7,
+        enDef: "Surprising because you did not know it was going to happen.",
+        viDef: "Bất ngờ, không lường trước",
+        example: "I think being able to adapt to unexpected situations is an important life skill."
+      },
+      {
+        word: "originally",
+        level: "B2",
+        isPhrase: false,
+        qNum: 7,
+        enDef: "At first, or according to the first plan or idea.",
+        viDef: "Ban đầu (theo kế hoạch hay ý tưởng đầu tiên)",
+        example: "The day might be different from what you originally imagined, but it can still be wonderful."
+      },
+      {
+        word: "priorities",
+        level: "B2",
+        isPhrase: false,
+        qNum: 8,
+        enDef: "The things you treat as most important and put first in your life.",
+        viDef: "Những điều ưu tiên, mối quan tâm hàng đầu",
+        example: "Everyone has different interests, personalities and priorities, so happiness doesn't mean exactly the same thing to everyone."
+      },
+      {
+        word: "be surrounded by",
+        level: "B1",
+        isPhrase: true,
+        qNum: 8,
+        enDef: "Having lots of people or things all around you.",
+        viDef: "Được bao quanh bởi, ở giữa nhiều người/vật",
+        example: "Some people enjoy being surrounded by lots of friends, whereas others prefer having a few close relationships."
+      },
+      {
+        word: "definition",
+        level: "B1",
+        isPhrase: false,
+        qNum: 8,
+        enDef: "An explanation of what a word or idea means.",
+        viDef: "Định nghĩa, lời giải thích ý nghĩa",
+        example: "I don't think there is one correct definition of happiness because everyone has their own idea of a meaningful life."
+      },
+      {
+        word: "make a positive difference",
+        level: "B2",
+        isPhrase: true,
+        qNum: 9,
+        enDef: "To do something helpful that improves a person's situation or mood.",
+        viDef: "Tạo ra sự thay đổi tích cực, mang lại điều tốt đẹp",
+        example: "When we help someone, we know that our actions have made a positive difference in their life."
+      },
+      {
+        word: "confident",
+        level: "B1",
+        isPhrase: false,
+        qNum: 9,
+        enDef: "Feeling sure of yourself and believing you can do something well.",
+        viDef: "Tự tin",
+        example: "Helping a classmate understand a difficult lesson might make them feel more confident."
+      },
+      {
+        word: "empathy",
+        level: "B2",
+        isPhrase: false,
+        qNum: 9,
+        enDef: "Being able to understand and share how another person feels inside.",
+        viDef: "Sự đồng cảm, thấu cảm",
+        example: "It also teaches us kindness and empathy."
+      },
+      {
+        word: "look forward to",
+        level: "B1",
+        isPhrase: true,
+        qNum: 10,
+        enDef: "To wait happily and excitedly for something fun that is coming up.",
+        viDef: "Mong chờ, háo hức mong đợi",
+        example: "Is it better to enjoy small everyday moments or look forward to big exciting events?"
+      },
+      {
+        word: "everyday moments",
+        level: "B1",
+        isPhrase: true,
+        qNum: 10,
+        enDef: "Ordinary daily times like eating breakfast, chatting, or reading together.",
+        viDef: "Những khoảnh khắc thường ngày, đời thường",
+        example: "I would say enjoying small everyday moments is more important."
+      },
+      {
+        word: "unforgettable",
+        level: "B1",
+        isPhrase: false,
+        qNum: 10,
+        enDef: "So special and memorable that you will never forget it.",
+        viDef: "Khó quên, đáng nhớ mãi mãi",
+        example: "I think a happy life is not made up of a few unforgettable events, but of many little moments."
+      },
+      {
+        word: "made up of",
+        level: "B1",
+        isPhrase: true,
+        qNum: 10,
+        enDef: "Formed from or put together out of certain parts or moments.",
+        viDef: "Được tạo thành từ, gồm có",
+        example: "I think a happy life is not made up of a few unforgettable events, but of many little moments."
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. 15 VOCABULARY MATCH QUIZ QUESTIONS
+    // ---------------------------------------------------------
+    const VOCAB_QUIZ = [
+      {
+        q: "Feeling thankful and warm inside for the good people and things in your life means feeling _______ (biết ơn).",
+        options: ["grateful", "frustrated", "unexpected", "unforgettable"],
+        answer: 0,
+        explanation: "'Grateful' means feeling thankful for what you have!"
+      },
+      {
+        q: "Physical things you own—like toys, clothes, or houses—are called _______ (tài sản vật chất).",
+        options: ["priorities", "material possessions", "expectations", "definition"],
+        answer: 1,
+        explanation: "'Material possessions' are physical items that people own."
+      },
+      {
+        q: "To recognize how special or valuable something is means to _______ it (trân trọng, cảm kích).",
+        options: ["appreciate", "adapt", "compare yourself with", "look forward to"],
+        answer: 0,
+        explanation: "'Appreciate' means valuing and enjoying what is good!"
+      },
+      {
+        q: "Feeling annoyed or stuck when something stops you from succeeding easily is feeling _______ (bực bội, nản lòng).",
+        options: ["confident", "frustrated", "patient", "satisfied"],
+        answer: 1,
+        explanation: "'Frustrated' describes that annoyed, stuck feeling when things get tricky."
+      },
+      {
+        q: "What does 'to some extent' (ở một mức độ nào đó) mean?",
+        options: [
+          "Partly true or true up to a point, rather than completely",
+          "Never true at all",
+          "Happening every single hour",
+          "Only true on holidays"
+        ],
+        answer: 0,
+        explanation: "'To some extent' means partially or up to a certain point!"
+      },
+      {
+        q: "Hopes or beliefs that match what can truly happen in real life are _______ expectations (kỳ vọng thực tế).",
+        options: ["realistic", "unexpected", "unforgettable", "frustrated"],
+        answer: 0,
+        explanation: "'Realistic' means sensible and grounded in real life!"
+      },
+      {
+        q: "At the very beginning of a new situation—like the first day at a new school—means _______ (ban đầu).",
+        options: ["initially", "originally", "to some extent", "made up of"],
+        answer: 0,
+        explanation: "'Initially' means at the start or beginning of something!"
+      },
+      {
+        q: "Being able to wait calmly without getting upset when things take time is being _______ (kiên nhẫn).",
+        options: ["patient", "frustrated", "unexpected", "satisfied"],
+        answer: 0,
+        explanation: "'Patient' means calm and steady while waiting or learning!"
+      },
+      {
+        q: "When rain ruins a picnic and you change your plan to play board games indoors, you _______ (thích nghi).",
+        options: ["adapt", "compare yourself with", "look forward to", "appreciate"],
+        answer: 0,
+        explanation: "'Adapt' means changing smoothly when plans or weather shift!"
+      },
+      {
+        q: "The things you treat as most important and put first in your life are your _______ (những điều ưu tiên).",
+        options: ["priorities", "everyday moments", "material possessions", "definition"],
+        answer: 0,
+        explanation: "'Priorities' are the things that matter most to you!"
+      },
+      {
+        q: "To do something helpful that improves someone's life is to _______ (tạo ra sự thay đổi tích cực).",
+        options: ["make a positive difference", "compare yourself with", "be surrounded by", "look forward to"],
+        answer: 0,
+        explanation: "'Make a positive difference' means helping in a real, good way!"
+      },
+      {
+        q: "Understanding and sharing how another person feels inside is called _______ (sự đồng cảm).",
+        options: ["empathy", "definition", "priorities", "disappointment"],
+        answer: 0,
+        explanation: "'Empathy' is putting yourself in someone else's shoes and caring!"
+      },
+      {
+        q: "When you are excited about a birthday or trip coming up soon, you _______ it (mong chờ, háo hức).",
+        options: ["look forward to", "compare yourself with", "adapt", "initially"],
+        answer: 0,
+        explanation: "'Look forward to' means waiting eagerly for something fun ahead!"
+      },
+      {
+        q: "Ordinary daily times like having breakfast or laughing with friends are _______ (khoảnh khắc thường ngày).",
+        options: ["everyday moments", "material possessions", "priorities", "definition"],
+        answer: 0,
+        explanation: "'Everyday moments' are the small, daily parts of ordinary days!"
+      },
+      {
+        q: "So special and memorable that you will never forget it is _______ (khó quên, đáng nhớ mãi mãi).",
+        options: ["unforgettable", "realistic", "patient", "initially"],
+        answer: 0,
+        explanation: "'Unforgettable' describes something that stays in your memory forever!"
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. 10 COMPREHENSION QUIZ QUESTIONS (BRAIN CHECK)
+    // ---------------------------------------------------------
+    const COMP_QUIZ = [
+      {
+        q: "1. According to Conversation #1, what is the key to a happy life?",
+        options: [
+          "Having only lots of money and expensive things",
+          "Having meaningful relationships, feeling grateful, and enjoying life rather than always wishing for more",
+          "Never spending time with friends or family",
+          "Winning every game"
+        ],
+        answer: 1,
+        explanation: "Meaningful relationships, gratitude, and appreciating what you have are key to happiness!"
+      },
+      {
+        q: "2. In Conversation #2, what does the answer say about feeling sad, worried, or frustrated?",
+        options: [
+          "You must force yourself to smile all day long",
+          "It is completely normal to feel sad, worried, or frustrated sometimes, while still choosing how to respond",
+          "Feeling sad means you can never be happy again",
+          "Only adults ever feel frustrated"
+        ],
+        answer: 1,
+        explanation: "Happiness involves both what happens and how we respond—and feeling sad or frustrated sometimes is totally normal!"
+      },
+      {
+        q: "3. Why might someone who has everything they want still feel unhappy in Conversation #3?",
+        options: [
+          "Because material possessions cannot replace love, friendship, or emotional support",
+          "Because expensive toys are too heavy",
+          "Because holidays are boring",
+          "Because they don't know how to count"
+        ],
+        answer: 0,
+        explanation: "Things and money cannot replace love, friendship, and emotional support!"
+      },
+      {
+        q: "4. In Conversation #4, how can someone enjoy an ordinary bicycle more?",
+        options: [
+          "By comparing it with a sports car every minute",
+          "By complaining that it is old",
+          "By appreciating being able to ride it with friends and having a positive attitude",
+          "By hiding it in the garage"
+        ],
+        answer: 2,
+        explanation: "How we think—like appreciating riding with friends—changes how we experience everyday life!"
+      },
+      {
+        q: "5. According to Conversation #5, why are realistic expectations helpful?",
+        options: [
+          "They mean you should never set any goals",
+          "They help you avoid constant disappointment while still giving you goals to work toward",
+          "They guarantee you win every competition",
+          "They mean success always happens in one second"
+        ],
+        answer: 1,
+        explanation: "Goals give direction, and realistic expectations help us stay steady when success takes time!"
+      },
+      {
+        q: "6. How can moving to a new school help a child appreciate life more in Conversation #6?",
+        options: [
+          "It can feel hard at first, but making new friends helps them become more patient, understanding, and grateful",
+          "It means they never need friends again",
+          "It stops them from learning anything new",
+          "It makes every day identical"
+        ],
+        answer: 0,
+        explanation: "Challenges and changes can teach empathy, patience, and deeper gratitude!"
+      },
+      {
+        q: "7. What does Conversation #7 suggest if rain ruins a planned family picnic?",
+        options: [
+          "Stay angry and disappointed for the entire day",
+          "Adapt to the change by staying indoors, playing board games, and enjoying time together",
+          "Cancel family time forever",
+          "Stand outside in the rain complaining"
+        ],
+        answer: 1,
+        explanation: "Adapting to unexpected changes lets you still have a wonderful time together!"
+      },
+      {
+        q: "8. Why does happiness mean something different to different people in Conversation #8?",
+        options: [
+          "Because everyone has different interests, personalities, and priorities",
+          "Because only travellers can be happy",
+          "Because reading books is the only way to be happy",
+          "Because everyone has the exact same personality"
+        ],
+        answer: 0,
+        explanation: "Different people have different personalities, hobbies, and ideas of a meaningful life!"
+      },
+      {
+        q: "9. According to Conversation #9, what happens when you help a classmate understand a hard lesson?",
+        options: [
+          "It can help them feel more confident and teach you kindness, pride, and empathy—while self-care still matters too",
+          "It wastes your time completely",
+          "It means you should ignore your own happiness",
+          "It makes lessons harder for everyone"
+        ],
+        answer: 0,
+        explanation: "Helping others builds kindness and confidence, and looking after yourself matters too!"
+      },
+      {
+        q: "10. Why does Conversation #10 say enjoying small everyday moments is so important?",
+        options: [
+          "Because big events happen less often, while daily moments like family breakfast or laughing with friends fill our lives",
+          "Because birthdays and holidays are never fun",
+          "Because you should never look forward to anything",
+          "Because ordinary days have nothing good in them"
+        ],
+        answer: 0,
+        explanation: "Big events are rare, whereas small everyday moments make up most of our daily lives!"
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 5. FULL VIETNAMESE TO ENGLISH TRANSLATION (ALL 10 Q&As!)
+    // ---------------------------------------------------------
+    const FULL_TRANSLATION_TOPICS = [
+      {
+        topicId: 1,
+        title: "Topic 1: The Key to a Happy Life",
+        emoji: "🏡",
+        sentences: [
+          { role: "Question 1", vi: "Bạn nghĩ chìa khóa của một cuộc sống hạnh phúc là gì?", en: "What do you think is the key to a happy life?" },
+          { role: "Answer 1.1", vi: "Tôi nghĩ chìa khóa của một cuộc sống hạnh phúc là có những mối quan hệ ý nghĩa, cảm thấy biết ơn và tìm ra những điều làm cho cuộc sống trở nên thú vị.", en: "I think the key to a happy life is having meaningful relationships, feeling grateful and finding things that make life enjoyable." },
+          { role: "Answer 1.2", vi: "Thành công hay có nhiều tiền có thể làm cho cuộc sống thoải mái hơn, nhưng chúng không phải lúc nào cũng mang lại hạnh phúc.", en: "Being successful or having lots of money might make life more comfortable, but they don't always bring happiness." },
+          { role: "Answer 1.3", vi: "Ví dụ, dành thời gian với những người hiểu và ủng hộ bạn có thể giá trị hơn nhiều so với việc mua những món đồ đắt tiền.", en: "For example, spending time with people who understand and support you can be much more valuable than buying expensive things." },
+          { role: "Answer 1.4", vi: "Theo ý kiến của tôi, hạnh phúc đến từ việc trân trọng những gì bạn đang có hơn là liên tục mong ước có nhiều hơn.", en: "In my opinion, happiness comes from appreciating what you have rather than constantly wishing for more." }
+        ]
+      },
+      {
+        topicId: 2,
+        title: "Topic 2: Choice or Circumstance?",
+        emoji: "💭",
+        sentences: [
+          { role: "Question 2", vi: "Bạn có nghĩ rằng hạnh phúc là một sự lựa chọn, hay nó phụ thuộc vào những gì xảy ra với chúng ta?", en: "Do you think being happy is a choice, or does it depend on what happens to us?" },
+          { role: "Answer 2.1", vi: "Tôi tin rằng đó là sự kết hợp của cả hai.", en: "I believe it's a combination of both." },
+          { role: "Answer 2.2", vi: "Chúng ta không thể kiểm soát mọi thứ xảy ra trong cuộc sống, nhưng chúng ta thường có thể chọn cách phản ứng trước các tình huống khác nhau.", en: "We cannot control everything that happens in our lives, but we can often choose how we respond to different situations." },
+          { role: "Answer 2.3", vi: "Ví dụ, nếu tôi trượt một bài kiểm tra, tôi có thể tập trung vào sự thất vọng của mình hoặc nghĩ xem mình có thể làm tốt hơn vào lần tới như thế nào.", en: "For example, if I fail a test, I can either focus on my disappointment or think about what I can do better next time." },
+          { role: "Answer 2.4", vi: "Tuy nhiên, tôi không nghĩ mọi người nên ép bản thân phải cảm thấy vui vẻ mọi lúc.", en: "However, I don't think people should force themselves to feel happy all the time." },
+          { role: "Answer 2.5", vi: "Đôi khi cảm thấy buồn, lo lắng hoặc bực bội là điều hoàn toàn bình thường.", en: "It's perfectly normal to feel sad, worried or frustrated sometimes." }
+        ]
+      },
+      {
+        topicId: 3,
+        title: "Topic 3: Having Everything Yet Feeling Unhappy",
+        emoji: "🎁",
+        sentences: [
+          { role: "Question 3", vi: "Liệu có ai đó có mọi thứ họ muốn nhưng vẫn cảm thấy không vui không?", en: "Can someone have everything they want and still feel unhappy?" },
+          { role: "Answer 3.1", vi: "Chắc chắn rồi!", en: "Absolutely!" },
+          { role: "Answer 3.2", vi: "Có mọi thứ bạn muốn không nhất thiết có nghĩa là bạn cảm thấy hài lòng với cuộc sống của mình.", en: "Having everything you want doesn't necessarily mean that you feel satisfied with your life." },
+          { role: "Answer 3.3", vi: "Một số người có đồ chơi đắt tiền, những ngôi nhà đẹp và những kỳ nghỉ thú vị, nhưng họ vẫn có thể cảm thấy cô đơn hoặc không được trân trọng.", en: "Some people have expensive toys, beautiful houses and exciting holidays, but they might still feel lonely or unappreciated." },
+          { role: "Answer 3.4", vi: "Tôi nghĩ điều này xảy ra vì tài sản vật chất không thể thay thế tình yêu thương, tình bạn hay sự hỗ trợ tinh thần.", en: "I think this happens because material possessions cannot replace love, friendship or emotional support." },
+          { role: "Answer 3.5", vi: "Đôi khi, mọi người quá tập trung vào việc có thêm nhiều thứ đến mức họ quên tận hưởng những gì mình đã có.", en: "Sometimes, people become so focused on getting more things that they forget to enjoy what they already have." }
+        ]
+      },
+      {
+        topicId: 4,
+        title: "Topic 4: What You Have vs. How You Think",
+        emoji: "🧠",
+        sentences: [
+          { role: "Question 4", vi: "Hạnh phúc thiên về những gì bạn có hay cách bạn suy nghĩ?", en: "Is happiness more about what you have or how you think?" },
+          { role: "Answer 4.1", vi: "Tôi nghĩ hạnh phúc liên quan đến cách bạn suy nghĩ nhiều hơn là những gì bạn sở hữu.", en: "I think happiness has more to do with how you think than what you own." },
+          { role: "Answer 4.2", vi: "Hai người có thể có những thứ giống hệt nhau nhưng cảm nhận hoàn toàn khác nhau về cuộc sống của họ.", en: "Two people might have exactly the same things but feel completely differently about their lives." },
+          { role: "Answer 4.3", vi: "Một người có thể liên tục so sánh bản thân với người khác, trong khi người kia lại cảm thấy biết ơn những gì mình có.", en: "One person might constantly compare themselves with others, while the other feels grateful for what they have." },
+          { role: "Answer 4.4", vi: "Ví dụ, thay vì phàn nàn về việc có một chiếc xe đạp bình thường, ai đó có thể trân trọng việc được đạp xe cùng bạn bè.", en: "For example, instead of complaining about having an ordinary bicycle, someone could appreciate being able to ride it with their friends." },
+          { role: "Answer 4.5", vi: "Một thái độ tích cực có thể thay đổi hoàn toàn cách chúng ta trải nghiệm cuộc sống hằng ngày.", en: "A positive attitude can completely change the way we experience everyday life." }
+        ]
+      },
+      {
+        topicId: 5,
+        title: "Topic 5: Fewer & Realistic Expectations",
+        emoji: "🌱",
+        sentences: [
+          { role: "Question 5", vi: "Bạn có nghĩ mọi người hạnh phúc hơn khi có ít kỳ vọng hơn không?", en: "Do you think people are happier when they have fewer expectations?" },
+          { role: "Answer 5.1", vi: "Ở một mức độ nào đó thì có.", en: "To some extent, yes." },
+          { role: "Answer 5.2", vi: "Khi mọi người kỳ vọng mọi thứ phải hoàn hảo, họ thường trở nên thất vọng khi mọi việc không diễn ra như dự định.", en: "When people expect everything to be perfect, they often become disappointed when things don't happen as planned." },
+          { role: "Answer 5.3", vi: "Ví dụ, nếu tôi kỳ vọng thắng mọi cuộc thi, tôi có thể cảm thấy rất tệ mỗi khi có ai đó thể hiện tốt hơn mình.", en: "For example, if I expect to win every competition, I might feel terrible whenever someone performs better than me." },
+          { role: "Answer 5.4", vi: "Tuy nhiên, tôi không nghĩ việc có kỳ vọng nhất thiết là một điều xấu.", en: "However, I don't think having expectations is necessarily a bad thing." },
+          { role: "Answer 5.5", vi: "Mục tiêu cho chúng ta một điều gì đó để phấn đấu.", en: "Goals give us something to work towards." },
+          { role: "Answer 5.6", vi: "Điều quan trọng là có những kỳ vọng thực tế và hiểu rằng thành công không phải lúc nào cũng đến ngay lập tức.", en: "The important thing is to have realistic expectations and understand that success doesn't always happen immediately." }
+        ]
+      },
+      {
+        topicId: 6,
+        title: "Topic 6: Learning From Difficult Experiences",
+        emoji: "🌧️",
+        sentences: [
+          { role: "Question 6", vi: "Những trải nghiệm khó khăn đôi khi có thể khiến con người trân trọng cuộc sống hơn không?", en: "Can difficult experiences sometimes make people appreciate life more?" },
+          { role: "Answer 6.1", vi: "Chắc chắn rồi!", en: "Definitely!" },
+          { role: "Answer 6.2", vi: "Những trải nghiệm khó khăn có thể dạy cho chúng ta những bài học quan trọng và giúp chúng ta hiểu điều gì mới thực sự quan trọng.", en: "Difficult experiences can teach us important lessons and help us understand what really matters." },
+          { role: "Answer 6.3", vi: "Ví dụ, khi một đứa trẻ chuyển đến trường mới, ban đầu bé có thể thấy khó kết bạn.", en: "For example, when a child moves to a new school, they might initially find it difficult to make friends." },
+          { role: "Answer 6.4", vi: "Tuy nhiên, một khi bé trở nên thoải mái và xây dựng được tình bạn mới, bé có thể trân trọng những mối quan hệ đó hơn nữa.", en: "However, once they become comfortable and build new friendships, they may appreciate those relationships even more." },
+          { role: "Answer 6.5", vi: "Tôi nghĩ thử thách có thể giúp chúng ta trở nên thấu hiểu, kiên nhẫn và biết ơn hơn.", en: "I think challenges can help us become more understanding, patient and grateful." },
+          { role: "Answer 6.6", vi: "Đôi khi, chúng ta không nhận ra một điều gì đó quý giá đến mức nào cho đến khi trải qua một sự thay đổi trong cuộc sống.", en: "Sometimes, we don't realise how valuable something is until we experience a change in our lives." }
+        ]
+      },
+      {
+        topicId: 7,
+        title: "Topic 7: Adapting When Plans Change",
+        emoji: "🌤️",
+        sentences: [
+          { role: "Question 7", vi: "Có thể hạnh phúc ngay cả khi mọi việc không diễn ra theo kế hoạch không?", en: "Is it possible to be happy even when things don't go according to plan?" },
+          { role: "Answer 7.1", vi: "Tất nhiên rồi!", en: "Of course!" },
+          { role: "Answer 7.2", vi: "Tôi nghĩ khả năng thích nghi với những tình huống bất ngờ là một kỹ năng sống quan trọng.", en: "I think being able to adapt to unexpected situations is an important life skill." },
+          { role: "Answer 7.3", vi: "Ví dụ, hãy tưởng tượng bạn lên kế hoạch đi dã ngoại cùng gia đình, nhưng trời lại mưa to.", en: "For example, imagine planning a picnic with your family, but it starts raining heavily." },
+          { role: "Answer 7.4", vi: "Thay vì cảm thấy thất vọng suốt cả ngày, bạn có thể ở trong nhà, chơi trò chơi cờ bàn và tận hưởng thời gian bên nhau.", en: "Instead of feeling disappointed for the entire day, you could stay indoors, play board games and enjoy some time together." },
+          { role: "Answer 7.5", vi: "Ngày hôm đó có thể khác với những gì bạn tưởng tượng ban đầu, nhưng nó vẫn có thể rất tuyệt vời.", en: "The day might be different from what you originally imagined, but it can still be wonderful." },
+          { role: "Answer 7.6", vi: "Tôi tin rằng hạnh phúc không phụ thuộc vào việc mọi thứ phải diễn ra hoàn hảo.", en: "I believe happiness doesn't depend on everything going perfectly." }
+        ]
+      },
+      {
+        topicId: 8,
+        title: "Topic 8: Different Meanings of Happiness",
+        emoji: "🌍",
+        sentences: [
+          { role: "Question 8", vi: "Bạn có nghĩ hạnh phúc có ý nghĩa khác nhau đối với mỗi người không?", en: "Do you think happiness means something different to different people?" },
+          { role: "Answer 8.1", vi: "Hoàn toàn đúng!", en: "Absolutely!" },
+          { role: "Answer 8.2", vi: "Mỗi người có sở thích, tính cách và những ưu tiên khác nhau, nên hạnh phúc không có nghĩa giống hệt nhau đối với tất cả mọi người.", en: "Everyone has different interests, personalities and priorities, so happiness doesn't mean exactly the same thing to everyone." },
+          { role: "Answer 8.3", vi: "Ví dụ, một người có thể cảm thấy hạnh phúc nhất khi đi du lịch đến những nơi thú vị, trong khi người khác lại thích dành một buổi chiều yên tĩnh để đọc sách.", en: "For example, one person might feel happiest when travelling to exciting places, while another might prefer spending a quiet afternoon reading a book." },
+          { role: "Answer 8.4", vi: "Một số người thích được vây quanh bởi nhiều bạn bè, trong khi những người khác lại thích có một vài mối quan hệ thân thiết.", en: "Some people enjoy being surrounded by lots of friends, whereas others prefer having a few close relationships." },
+          { role: "Answer 8.5", vi: "Tôi không nghĩ có một định nghĩa đúng duy nhất về hạnh phúc vì mỗi người đều có quan niệm riêng về một cuộc sống ý nghĩa.", en: "I don't think there is one correct definition of happiness because everyone has their own idea of a meaningful life." }
+        ]
+      },
+      {
+        topicId: 9,
+        title: "Topic 9: Helping Others & Happiness",
+        emoji: "❤️",
+        sentences: [
+          { role: "Question 9", vi: "Giúp đỡ người khác có thể làm chúng ta hạnh phúc hơn việc giúp chính mình không?", en: "Can helping other people make us happier than helping ourselves?" },
+          { role: "Answer 9.1", vi: "Tôi nghĩ giúp đỡ người khác đôi khi có thể mang lại cho chúng ta nhiều hạnh phúc hơn cả việc làm gì đó cho bản thân.", en: "I think helping others can sometimes bring us even more happiness than doing something for ourselves." },
+          { role: "Answer 9.2", vi: "Khi chúng ta giúp đỡ ai đó, chúng ta biết rằng hành động của mình đã tạo ra sự thay đổi tích cực trong cuộc sống của họ.", en: "When we help someone, we know that our actions have made a positive difference in their life." },
+          { role: "Answer 9.3", vi: "Ví dụ, giúp một bạn cùng lớp hiểu một bài học khó có thể khiến bạn ấy cảm thấy tự tin hơn, và điều đó cũng làm chúng ta cảm thấy tự hào và có ích nữa.", en: "For example, helping a classmate understand a difficult lesson might make them feel more confident, and it can make us feel proud and useful too." },
+          { role: "Answer 9.4", vi: "Nó cũng dạy chúng ta lòng tốt và sự đồng cảm.", en: "It also teaches us kindness and empathy." },
+          { role: "Answer 9.5", vi: "Tuy nhiên, tôi tin rằng chăm sóc bản thân cũng rất quan trọng vì hạnh phúc của chính chúng ta cũng đáng quý.", en: "However, I believe looking after ourselves is important as well because our own happiness matters too." }
+        ]
+      },
+      {
+        topicId: 10,
+        title: "Topic 10: Small Everyday Moments vs. Big Events",
+        emoji: "🌻",
+        sentences: [
+          { role: "Question 10", vi: "Tận hưởng những khoảnh khắc nhỏ hằng ngày tốt hơn hay mong chờ những sự kiện lớn thú vị tốt hơn?", en: "Is it better to enjoy small everyday moments or look forward to big exciting events?" },
+          { role: "Answer 10.1", vi: "Tôi cho rằng tận hưởng những khoảnh khắc nhỏ hằng ngày quan trọng hơn.", en: "I would say enjoying small everyday moments is more important." },
+          { role: "Answer 10.2", vi: "Những sự kiện lớn như sinh nhật, kỳ nghỉ và chuyến đi dã ngoại của trường rất thú vị, nhưng chúng không xảy ra thường xuyên.", en: "Big events like birthdays, holidays and school trips are exciting, but they don't happen very often." },
+          { role: "Answer 10.3", vi: "Nếu chúng ta dành toàn bộ thời gian để chờ đợi một điều gì đó đặc biệt, chúng ta có thể bỏ lỡ hạnh phúc vốn đã tồn tại trong cuộc sống hằng ngày.", en: "If we spend all our time waiting for something special, we might miss the happiness that already exists in our daily lives." },
+          { role: "Answer 10.4", vi: "Ví dụ, ăn sáng cùng gia đình, cười đùa với bạn bè hay đọc cuốn sách yêu thích có thể làm cho một ngày bình thường trở nên đặc biệt.", en: "For example, having breakfast with our family, laughing with friends or enjoying our favourite book can make an ordinary day feel special." },
+          { role: "Answer 10.5", vi: "Tôi nghĩ một cuộc sống hạnh phúc không được tạo nên từ vài sự kiện khó quên, mà từ nhiều khoảnh khắc nhỏ bé mà chúng ta học cách trân trọng.", en: "I think a happy life is not made up of a few unforgettable events, but of many little moments that we learn to appreciate." }
+        ]
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // STATE MANAGEMENT
+    // ---------------------------------------------------------
+    let currentStep = 1;
+    let stars = 0;
+    const completedSteps = new Set();
+    let activeVocabFilter = "ALL";
+    const vocabAnswered = new Set();
+    let vocabCorrectCount = 0;
+    const compAnswered = new Set();
+    let compCorrectCount = 0;
+
+    // Full Translation State ('ALL' or topic index 0..9)
+    let activeTransFilter = 0;
+    const transSentenceCompleted = new Set();
+    const transSentenceModes = {};
+    const transTileSelections = {};
+    const transTilePools = {};
+
+    // Speech Synthesis State
+    let speechRate = 1.0;
+    let isReadingAll = false;
+    let isPaused = false;
+    let readAllQueueIndex = 0;
+    let fallbackTimer = null;
+
+    // ---------------------------------------------------------
+    // INITIALIZATION
+    // ---------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      renderConversations();
+      renderVocabCards();
+      renderVocabQuiz();
+      renderCompQuiz();
+      initTranslationState();
+      renderTranslations();
+      renderWordBackpack();
+      updateStepUI();
+
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.onvoiceschanged = () => {};
+        }
+      } catch (e) {}
+    });
+
+    // ---------------------------------------------------------
+    // NAVIGATION & STAR REWARD HELPERS
+    // ---------------------------------------------------------
+    function switchStep(stepNum) {
+      stopSpeech();
+      currentStep = stepNum;
+      updateStepUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function completeStepAndGo(finishedStep, nextStep) {
+      if (!completedSteps.has(finishedStep)) {
+        completedSteps.add(finishedStep);
+        addStars(5, `Step ${finishedStep} Completed!`);
+      }
+      switchStep(nextStep);
+    }
+
+    function updateStepUI() {
+      for (let i = 1; i <= 5; i++) {
+        const sec = document.getElementById(`step-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        if (!sec || !tab) continue;
+
+        if (i === currentStep) {
+          sec.classList.remove("hidden");
+          tab.className = "step-tab btn-bouncy flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 px-1.5 sm:px-3 rounded-2xl border-2 border-sky-500 bg-sky-500 text-white font-extrabold text-xs sm:text-sm shadow-md";
+        } else if (completedSteps.has(i)) {
+          sec.classList.add("hidden");
+          tab.className = "step-tab btn-bouncy flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 px-1.5 sm:px-3 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-800 font-bold text-xs sm:text-sm";
+        } else {
+          sec.classList.add("hidden");
+          tab.className = "step-tab btn-bouncy flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 px-1.5 sm:px-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 text-slate-600 font-bold text-xs sm:text-sm";
+        }
+      }
+
+      const finalStars = document.getElementById("final-stars-display");
+      if (finalStars) finalStars.textContent = stars;
+    }
+
+    function addStars(amount, reason) {
+      stars += amount;
+      const counter = document.getElementById("total-stars");
+      if (counter) counter.textContent = stars;
+      const finalStars = document.getElementById("final-stars-display");
+      if (finalStars) finalStars.textContent = stars;
+      showToast(`+${amount} Stars! ${reason}`, "⭐");
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, icon = "✨") {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-msg");
+      const iconEl = document.getElementById("toast-icon");
+      if (!toast || !msgEl || !iconEl) return;
+
+      msgEl.textContent = msg;
+      iconEl.textContent = icon;
+      toast.classList.remove("translate-y-24", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 2600);
+    }
+
+    // ---------------------------------------------------------
+    // STEP 1: READ ALOUD RENDERING & WEB SPEECH ENGINE
+    // ---------------------------------------------------------
+    function renderConversations() {
+      const container = document.getElementById("conversations-list");
+      container.innerHTML = CONVERSATIONS.map((item, idx) => `
+        <article id="conv-card-${idx}" class="bg-white rounded-3xl p-5 sm:p-6 border-4 border-sky-100 shadow-card transition-all space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-800 font-display font-bold text-lg flex items-center justify-center shrink-0">
+                ${item.id}
+              </span>
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">
+                  ${item.emoji} Deep Question #${item.id}
+                </span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug mt-0.5">
+                  ${item.q}
+                </h3>
+              </div>
+            </div>
+
+            <button onclick="speakConversation(${idx})" class="btn-bouncy bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 shrink-0">
+              <span>🔊</span>
+              <span>Listen</span>
+            </button>
+          </div>
+
+          <div class="bg-sky-50/70 rounded-2xl p-4 sm:p-5 border-2 border-sky-100">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+                🧠 Thoughtful Answer:
+              </span>
+              <button onclick="speakAnswerOnly(${idx})" class="text-xs font-extrabold text-sky-700 hover:underline flex items-center gap-1">
+                <span>🔈</span>
+                <span>Listen to Answer</span>
+              </button>
+            </div>
+            <p class="text-slate-700 font-semibold text-base sm:text-lg leading-relaxed">
+              ${item.a}
+            </p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function clearReadingHighlights() {
+      document.querySelectorAll("[id^='conv-card-']").forEach(el => {
+        el.classList.remove("speaking-active");
+      });
+    }
+
+    function setAudioButtonsState(playing) {
+      const pauseBtn = document.getElementById("btn-pause-resume");
+      const stopBtn = document.getElementById("btn-stop-speech");
+      const bar = document.getElementById("now-reading-bar");
+      if (pauseBtn) pauseBtn.disabled = !playing;
+      if (stopBtn) stopBtn.disabled = !playing;
+      if (bar) {
+        if (playing) bar.classList.remove("hidden");
+        else bar.classList.add("hidden");
+      }
+    }
+
+    function toggleSpeechSpeed() {
+      speechRate = speechRate === 1.0 ? 0.85 : 1.0;
+      const lbl = document.getElementById("speed-label");
+      if (lbl) lbl.textContent = speechRate === 1.0 ? "1.0x Normal" : "0.85x Gentle";
+      showToast(`Reading speed set to ${speechRate === 1.0 ? "Normal (1.0x)" : "Gentle (0.85x)"}`, "🐢");
+    }
+
+    function getPreferredEnglishVoice() {
+      try {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        return (
+          voices.find(v => v.lang && v.lang.startsWith("en") && (v.name.includes("Google") || v.name.includes("Natural") || v.name.includes("Samantha"))) ||
+          voices.find(v => v.lang && v.lang.startsWith("en")) ||
+          null
+        );
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function speakText(text, onEndCallback = null, statusLabel = "Reading aloud...") {
+      stopSpeech(false);
+      const readingTextEl = document.getElementById("now-reading-text");
+      if (readingTextEl) readingTextEl.textContent = statusLabel;
+      setAudioButtonsState(true);
+
+      try {
+        if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+          const utter = new SpeechSynthesisUtterance(text);
+          const voice = getPreferredEnglishVoice();
+          if (voice) utter.voice = voice;
+          utter.lang = "en-US";
+          utter.rate = speechRate;
+          utter.pitch = 1.05;
+
+          utter.onend = () => {
+            if (onEndCallback) {
+              onEndCallback();
+            } else {
+              clearReadingHighlights();
+              setAudioButtonsState(false);
+            }
+          };
+
+          utter.onerror = () => {
+            if (onEndCallback) {
+              onEndCallback();
+            } else {
+              clearReadingHighlights();
+              setAudioButtonsState(false);
+            }
+          };
+
+          window.speechSynthesis.speak(utter);
+          return;
+        }
+      } catch (err) {
+        // Fall through to safe timer fallback
+      }
+
+      const estimatedMs = Math.min(9000, Math.max(2200, text.length * 48));
+      fallbackTimer = setTimeout(() => {
+        if (onEndCallback) {
+          onEndCallback();
+        } else {
+          clearReadingHighlights();
+          setAudioButtonsState(false);
+        }
+      }, estimatedMs);
+    }
+
+    function speakConversation(idx) {
+      isReadingAll = false;
+      clearReadingHighlights();
+      const card = document.getElementById(`conv-card-${idx}`);
+      if (card) {
+        card.classList.add("speaking-active");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      const item = CONVERSATIONS[idx];
+      speakText(`Question ${item.id}. ${item.q} ... Answer. ${item.a}`, null, `Reading Conversation #${item.id}...`);
+    }
+
+    function speakAnswerOnly(idx) {
+      isReadingAll = false;
+      clearReadingHighlights();
+      const card = document.getElementById(`conv-card-${idx}`);
+      if (card) card.classList.add("speaking-active");
+      const item = CONVERSATIONS[idx];
+      speakText(item.a, null, `Reading Answer #${item.id}...`);
+    }
+
+    function startReadAll() {
+      stopSpeech();
+      isReadingAll = true;
+      readAllQueueIndex = 0;
+      playNextInReadAllQueue();
+    }
+
+    function playNextInReadAllQueue() {
+      if (!isReadingAll || readAllQueueIndex >= CONVERSATIONS.length) {
+        isReadingAll = false;
+        clearReadingHighlights();
+        setAudioButtonsState(false);
+        showToast("Finished reading all 10 conversations!", "🎉");
+        return;
+      }
+
+      const idx = readAllQueueIndex;
+      clearReadingHighlights();
+      const card = document.getElementById(`conv-card-${idx}`);
+      if (card) {
+        card.classList.add("speaking-active");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const item = CONVERSATIONS[idx];
+      speakText(
+        `Question ${item.id}. ${item.q} ... Answer. ${item.a}`,
+        () => {
+          if (isReadingAll) {
+            readAllQueueIndex++;
+            playNextInReadAllQueue();
+          }
+        },
+        `Reading Conversation #${item.id} of 10...`
+      );
+    }
+
+    function togglePauseSpeech() {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        const pauseIcon = document.getElementById("pause-icon");
+        const pauseLabel = document.getElementById("pause-label");
+        if (!isPaused) {
+          window.speechSynthesis.pause();
+          isPaused = true;
+          if (pauseIcon) pauseIcon.textContent = "▶️";
+          if (pauseLabel) pauseLabel.textContent = "Resume";
+        } else {
+          window.speechSynthesis.resume();
+          isPaused = false;
+          if (pauseIcon) pauseIcon.textContent = "⏸️";
+          if (pauseLabel) pauseLabel.textContent = "Pause";
+        }
+      } catch (e) {}
+    }
+
+    function stopSpeech(resetAllFlags = true) {
+      if (resetAllFlags) {
+        isReadingAll = false;
+        isPaused = false;
+        clearReadingHighlights();
+        setAudioButtonsState(false);
+        const pauseIcon = document.getElementById("pause-icon");
+        const pauseLabel = document.getElementById("pause-label");
+        if (pauseIcon) pauseIcon.textContent = "⏸️";
+        if (pauseLabel) pauseLabel.textContent = "Pause";
+      }
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
+    // ---------------------------------------------------------
+    // STEP 2: RENDER FLASHCARDS (WITH FILTER) & VOCABULARY QUIZ
+    // ---------------------------------------------------------
+    function filterVocab(filterType) {
+      activeVocabFilter = filterType;
+      document.querySelectorAll(".vfilter-btn").forEach(btn => {
+        btn.className = "vfilter-btn text-slate-600 hover:bg-amber-50 font-bold text-xs px-3 py-1.5 rounded-xl transition-all";
+      });
+      const activeBtn = document.getElementById(`vfilter-${filterType}`);
+      if (activeBtn) {
+        activeBtn.className = "vfilter-btn bg-amber-400 text-slate-900 font-extrabold text-xs px-3 py-1.5 rounded-xl transition-all shadow-sm";
+      }
+      renderVocabCards();
+    }
+
+    function speakVocabByIndex(vocabIdx) {
+      const item = VOCAB_WORDS[vocabIdx];
+      if (item) speakText(item.word, null, `Pronouncing: "${item.word}"`);
+    }
+
+    function renderVocabCards() {
+      const grid = document.getElementById("vocab-grid");
+      const pastelAccents = [
+        "border-sky-300 bg-sky-50/60",
+        "border-amber-300 bg-amber-50/60",
+        "border-emerald-300 bg-emerald-50/60",
+        "border-rose-300 bg-rose-50/60",
+        "border-indigo-300 bg-indigo-50/60"
+      ];
+
+      const indexedList = VOCAB_WORDS.map((v, origIdx) => ({ ...v, origIdx })).filter(v => {
+        if (activeVocabFilter === "B1") return v.level === "B1";
+        if (activeVocabFilter === "B2") return v.level === "B2";
+        if (activeVocabFilter === "PHRASE") return v.isPhrase;
+        return true;
+      });
+
+      const countEl = document.getElementById("vocab-visible-count");
+      if (countEl) countEl.textContent = indexedList.length;
+
+      grid.innerHTML = indexedList.map((v, idx) => {
+        const accent = pastelAccents[idx % pastelAccents.length];
+        return `
+          <div onclick="this.classList.toggle('flipped')" class="flip-card perspective-1000 h-64 cursor-pointer select-none">
+            <div class="flip-card-inner relative w-full h-full">
+              <!-- FRONT OF CARD -->
+              <div class="flip-face absolute inset-0 rounded-3xl p-5 border-4 ${accent} bg-white shadow-card flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${v.level === 'B2' ? 'bg-purple-100 text-purple-700' : 'bg-sky-100 text-sky-700'}">
+                      CEFR ${v.level}
+                    </span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                      Q#${v.qNum}
+                    </span>
+                  </div>
+                  <button onclick="event.stopPropagation(); speakVocabByIndex(${v.origIdx})" class="btn-bouncy w-9 h-9 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center shadow-sm" title="Pronounce">
+                    🔊
+                  </button>
+                </div>
+
+                <div class="text-center my-auto px-1">
+                  <div class="font-display font-bold text-xl sm:text-2xl text-slate-800 leading-snug">
+                    ${v.word}
+                  </div>
+                  <div class="text-xs font-extrabold text-rose-600 mt-1.5">
+                    🇻🇳 ${v.viDef}
+                  </div>
+                  <div class="text-[11px] font-bold text-slate-400 mt-2">
+                    👆 Tap card for explanation & example
+                  </div>
+                </div>
+
+                <div class="text-center text-[11px] font-extrabold text-sky-600 uppercase tracking-wider">
+                  Flip Card 🔄
+                </div>
+              </div>
+
+              <!-- BACK OF CARD -->
+              <div class="flip-face flip-back absolute inset-0 rounded-3xl p-4 border-4 border-emerald-300 bg-gradient-to-br from-emerald-50 to-teal-50 shadow-card flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-display font-bold text-base text-emerald-800">${v.word}</span>
+                    <button onclick="event.stopPropagation(); speakVocabByIndex(${v.origIdx})" class="text-sm bg-white px-2 py-0.5 rounded-lg border border-emerald-200">
+                      🔊
+                    </button>
+                  </div>
+                  <p class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+                    🇬🇧 ${v.enDef}
+                  </p>
+                  <p class="text-xs sm:text-sm font-extrabold text-rose-600 mt-1.5 leading-snug">
+                    🇻🇳 ${v.viDef}
+                  </p>
+                </div>
+
+                <div class="bg-white/85 rounded-xl p-2 text-[11px] italic text-slate-600 border border-emerald-100 leading-snug">
+                  "${v.example}"
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function flipAllCards() {
+      const cards = document.querySelectorAll(".flip-card");
+      const anyUnflipped = Array.from(cards).some(c => !c.classList.contains("flipped"));
+      cards.forEach(c => {
+        if (anyUnflipped) c.classList.add("flipped");
+        else c.classList.remove("flipped");
+      });
+    }
+
+    function renderVocabQuiz() {
+      document.getElementById("vocab-total").textContent = VOCAB_QUIZ.length;
+      const container = document.getElementById("vocab-quiz-container");
+
+      container.innerHTML = VOCAB_QUIZ.map((item, qIdx) => `
+        <div id="vquiz-box-${qIdx}" class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-200">
+          <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+            <span class="inline-block bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg mr-2">Q${qIdx + 1}</span>
+            ${item.q}
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.options.map((opt, oIdx) => `
+              <button onclick="checkVocabAnswer(${qIdx}, ${oIdx})" class="vquiz-opt-${qIdx} btn-bouncy text-left px-4 py-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-400 font-bold text-slate-700 text-sm sm:text-base transition-all">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="vquiz-fb-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-sm font-bold"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkVocabAnswer(qIdx, selectedIdx) {
+      if (vocabAnswered.has(qIdx)) return;
+      vocabAnswered.add(qIdx);
+
+      const item = VOCAB_QUIZ[qIdx];
+      const buttons = document.querySelectorAll(`.vquiz-opt-${qIdx}`);
+      const fb = document.getElementById(`vquiz-fb-${qIdx}`);
+      const isCorrect = selectedIdx === item.answer;
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) {
+          b.className = "btn-bouncy text-left px-4 py-3 rounded-xl bg-emerald-500 text-white border-2 border-emerald-600 font-extrabold text-sm sm:text-base shadow-sm";
+        } else if (idx === selectedIdx && !isCorrect) {
+          b.className = "btn-bouncy text-left px-4 py-3 rounded-xl bg-rose-100 text-rose-800 border-2 border-rose-400 font-bold text-sm sm:text-base";
+        } else {
+          b.classList.add("opacity-50");
+        }
+      });
+
+      fb.classList.remove("hidden");
+      if (isCorrect) {
+        vocabCorrectCount++;
+        document.getElementById("vocab-score").textContent = vocabCorrectCount;
+        fb.className = "mt-3 p-3 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300";
+        fb.innerHTML = `🎉 <strong>Awesome!</strong> ${item.explanation}`;
+        addStars(2, "Word Power Correct!");
+        if (vocabCorrectCount === VOCAB_QUIZ.length) launchConfetti();
+      } else {
+        fb.className = "mt-3 p-3 rounded-xl text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300";
+        fb.innerHTML = `💡 <strong>Nice try!</strong> ${item.explanation}`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // STEP 3: COMPREHENSION QUIZ (BRAIN CHECK)
+    // ---------------------------------------------------------
+    function renderCompQuiz() {
+      document.getElementById("comp-total").textContent = COMP_QUIZ.length;
+      const container = document.getElementById("comp-quiz-container");
+
+      container.innerHTML = COMP_QUIZ.map((item, qIdx) => `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-4 border-indigo-100 shadow-card">
+          <p class="font-bold text-slate-800 text-base sm:text-lg mb-3.5">
+            ${item.q}
+          </p>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${item.options.map((opt, oIdx) => `
+              <button onclick="checkCompAnswer(${qIdx}, ${oIdx})" class="cquiz-opt-${qIdx} btn-bouncy text-left px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 font-bold text-slate-700 text-sm sm:text-base transition-all">
+                <span class="inline-block w-6 font-extrabold text-indigo-500">${String.fromCharCode(65 + oIdx)}.</span>
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="cquiz-fb-${qIdx}" class="hidden mt-3.5 p-3.5 rounded-2xl text-sm font-bold"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkCompAnswer(qIdx, selectedIdx) {
+      if (compAnswered.has(qIdx)) return;
+      compAnswered.add(qIdx);
+
+      const item = COMP_QUIZ[qIdx];
+      const buttons = document.querySelectorAll(`.cquiz-opt-${qIdx}`);
+      const fb = document.getElementById(`cquiz-fb-${qIdx}`);
+      const isCorrect = selectedIdx === item.answer;
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) {
+          b.className = "btn-bouncy text-left px-4 py-3 rounded-2xl bg-emerald-500 text-white border-2 border-emerald-600 font-extrabold text-sm sm:text-base shadow-sm";
+        } else if (idx === selectedIdx && !isCorrect) {
+          b.className = "btn-bouncy text-left px-4 py-3 rounded-2xl bg-rose-100 text-rose-800 border-2 border-rose-400 font-bold text-sm sm:text-base";
+        } else {
+          b.classList.add("opacity-50");
+        }
+      });
+
+      fb.classList.remove("hidden");
+      if (isCorrect) {
+        compCorrectCount++;
+        document.getElementById("comp-score").textContent = compCorrectCount;
+        fb.className = "mt-3.5 p-3.5 rounded-2xl text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300";
+        fb.innerHTML = `🧠 <strong>Brilliant thinking!</strong> ${item.explanation}`;
+        addStars(3, "Brain Check Correct!");
+        if (compCorrectCount === COMP_QUIZ.length) launchConfetti();
+      } else {
+        fb.className = "mt-3.5 p-3.5 rounded-2xl text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300";
+        fb.innerHTML = `🌟 <strong>Good effort!</strong> ${item.explanation}`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // STEP 4: FULL VIETNAMESE TO ENGLISH BRIDGE BUILDER (ALL 10 Q&As)
+    // ---------------------------------------------------------
+    function initTranslationState() {
+      let totalSentences = 0;
+      FULL_TRANSLATION_TOPICS.forEach((topic, tIdx) => {
+        topic.sentences.forEach((sent, sIdx) => {
+          totalSentences++;
+          const key = `${tIdx}-${sIdx}`;
+          transSentenceModes[key] = "tiles";
+          transTileSelections[key] = [];
+          const words = sent.en.split(/\s+/);
+          const indexed = words.map((w, i) => ({ word: w, origIdx: i }));
+          for (let i = indexed.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+          }
+          transTilePools[key] = indexed;
+        });
+      });
+      const totalEl = document.getElementById("trans-total");
+      if (totalEl) totalEl.textContent = totalSentences;
+    }
+
+    function selectTransFilter(filterVal) {
+      activeTransFilter = filterVal;
+      renderTranslations();
+      const step4 = document.getElementById("step-4");
+      if (step4) step4.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function changeTransTopic(delta) {
+      if (activeTransFilter === "ALL") {
+        selectTransFilter(0);
+        return;
+      }
+      const next = activeTransFilter + delta;
+      if (next >= 0 && next < FULL_TRANSLATION_TOPICS.length) {
+        selectTransFilter(next);
+      }
+    }
+
+    function toggleSentenceMode(tIdx, sIdx, mode) {
+      const key = `${tIdx}-${sIdx}`;
+      transSentenceModes[key] = mode;
+      renderTranslations();
+    }
+
+    function pickWordTile(tIdx, sIdx, poolIdx) {
+      const key = `${tIdx}-${sIdx}`;
+      if (!transTileSelections[key].includes(poolIdx)) {
+        transTileSelections[key].push(poolIdx);
+        renderTranslations();
+      }
+    }
+
+    function undoLastWordTile(tIdx, sIdx) {
+      const key = `${tIdx}-${sIdx}`;
+      if (transTileSelections[key].length > 0) {
+        transTileSelections[key].pop();
+        renderTranslations();
+      }
+    }
+
+    function removeWordTile(tIdx, sIdx, selectionPos) {
+      const key = `${tIdx}-${sIdx}`;
+      transTileSelections[key].splice(selectionPos, 1);
+      renderTranslations();
+    }
+
+    function clearWordTiles(tIdx, sIdx) {
+      const key = `${tIdx}-${sIdx}`;
+      transTileSelections[key] = [];
+      renderTranslations();
+    }
+
+    function speakSentenceByIndices(tIdx, sIdx) {
+      const sent = FULL_TRANSLATION_TOPICS[tIdx]?.sentences[sIdx];
+      if (sent) speakText(sent.en, null, `Listening to ${sent.role}...`);
+    }
+
+    function normalizeEnglish(str) {
+      return str
+        .toLowerCase()
+        .replace(/[.,!?;:'"’“”()-]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderTopicBlock(topic, tIdx) {
+      const topicDoneCount = topic.sentences.filter((_, sIdx) => transSentenceCompleted.has(`${tIdx}-${sIdx}`)).length;
+      const headerHtml = `
+        <div class="bg-gradient-to-r from-rose-500 to-orange-400 text-white rounded-3xl p-4 sm:p-5 shadow-md flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">${topic.emoji}</span>
+            <div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl">${topic.title}</h3>
+              <p class="text-xs sm:text-sm font-semibold text-white/90">
+                Translate all ${topic.sentences.length} sentences (Question + Full Answer) from Vietnamese to English!
+              </p>
+            </div>
+          </div>
+          <span class="bg-white/20 px-3.5 py-1.5 rounded-2xl font-display font-bold text-sm sm:text-base shrink-0">
+            ${topicDoneCount} / ${topic.sentences.length} ✓
+          </span>
+        </div>
+      `;
+
+      const cardsHtml = topic.sentences.map((sent, sIdx) => {
+        const key = `${tIdx}-${sIdx}`;
+        const isDone = transSentenceCompleted.has(key);
+        const mode = transSentenceModes[key] || "tiles";
+        const isQuestion = sIdx === 0;
+        const selectedPoolIndices = transTileSelections[key] || [];
+        const pool = transTilePools[key] || [];
+        const builtSentence = selectedPoolIndices.map(pIdx => pool[pIdx].word).join(" ");
+
+        return `
+          <div id="trans-card-${key}" class="bg-white rounded-3xl p-5 sm:p-6 border-4 ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-100'} shadow-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-xs px-3 py-1 rounded-full ${isQuestion ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">
+                  ${isQuestion ? '🤔 ' + sent.role : '💡 ' + sent.role}
+                </span>
+                ${isDone ? '<span class="bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">Completed ⭐</span>' : ''}
+              </div>
+
+              <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button onclick="toggleSentenceMode(${tIdx}, ${sIdx}, 'tiles')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all ${mode === 'tiles' ? 'bg-sky-500 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
+                  🧩 Word Tile Builder
+                </button>
+                <button onclick="toggleSentenceMode(${tIdx}, ${sIdx}, 'type')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all ${mode === 'type' ? 'bg-indigo-500 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
+                  ✍️ Type Sentence
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-1">
+                🇻🇳 Vietnamese Sentence:
+              </div>
+              <p class="font-bold text-base sm:text-lg text-slate-800 leading-relaxed">
+                "${sent.vi}"
+              </p>
+            </div>
+
+            ${mode === 'tiles' ? `
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">
+                    🧩 Tap words below to assemble the English sentence:
+                  </span>
+                  ${selectedPoolIndices.length > 0 ? `
+                    <div class="flex items-center gap-3">
+                      <button onclick="undoLastWordTile(${tIdx}, ${sIdx})" class="text-xs font-extrabold text-amber-700 hover:underline">
+                        ↩️ Undo Last
+                      </button>
+                      <button onclick="clearWordTiles(${tIdx}, ${sIdx})" class="text-xs font-extrabold text-rose-600 hover:underline">
+                        🗑️ Reset
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="min-h-[56px] rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/50 p-3 flex flex-wrap items-center gap-2">
+                  ${selectedPoolIndices.length === 0
+                    ? `<span class="text-sm font-semibold text-slate-400 italic">Tap the word tiles below in the right order...</span>`
+                    : selectedPoolIndices.map((pIdx, pos) => `
+                        <button onclick="removeWordTile(${tIdx}, ${sIdx}, ${pos})" class="btn-bouncy bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm sm:text-base px-3 py-1.5 rounded-xl shadow-sm" title="Tap to remove">
+                          ${pool[pIdx].word}
+                        </button>
+                      `).join("")
+                  }
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-1">
+                  ${pool.map((tileObj, pIdx) => {
+                    const used = selectedPoolIndices.includes(pIdx);
+                    return `
+                      <button onclick="pickWordTile(${tIdx}, ${sIdx}, ${pIdx})" ${used ? 'disabled' : ''} class="btn-bouncy px-3 py-1.5 rounded-xl border-2 font-bold text-sm sm:text-base transition-all ${used ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-not-allowed' : 'bg-white hover:bg-amber-50 border-slate-300 hover:border-amber-400 text-slate-800 shadow-sm'}">
+                        ${tileObj.word}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            ` : `
+              <div>
+                <label for="trans-input-${key}" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-1.5">
+                  ✍️ Type your full English translation:
+                </label>
+                <textarea id="trans-input-${key}" rows="2" placeholder="Type the English sentence here..." class="w-full rounded-2xl border-2 border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 p-3.5 text-base font-semibold text-slate-800 outline-none transition-all">${builtSentence}</textarea>
+              </div>
+            `}
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button onclick="checkFullSentenceTranslation(${tIdx}, ${sIdx})" class="btn-bouncy bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm text-sm sm:text-base flex items-center gap-2">
+                <span>✅</span>
+                <span>Check Answer</span>
+              </button>
+              <button onclick="showFirstWordsHint(${tIdx}, ${sIdx})" class="btn-bouncy bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                <span>💡</span>
+                <span>Hint</span>
+              </button>
+              <button onclick="revealFullSentenceTranslation(${tIdx}, ${sIdx})" class="btn-bouncy bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                <span>👀</span>
+                <span>Show Answer</span>
+              </button>
+              <button onclick="speakSentenceByIndices(${tIdx}, ${sIdx})" class="btn-bouncy bg-purple-100 hover:bg-purple-200 text-purple-800 border border-purple-300 font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                <span>🔊</span>
+                <span>Listen</span>
+              </button>
+            </div>
+
+            <div id="trans-fb-${key}" class="hidden rounded-2xl p-4 text-sm sm:text-base space-y-2"></div>
+          </div>
+        `;
+      }).join("");
+
+      return `<div class="space-y-4">${headerHtml}${cardsHtml}</div>`;
+    }
+
+    function renderTranslations() {
+      const pillsContainer = document.getElementById("trans-topic-pills");
+      const allDoneTotal = transSentenceCompleted.size;
+      const allTotalCount = FULL_TRANSLATION_TOPICS.reduce((acc, t) => acc + t.sentences.length, 0);
+
+      const allPillCls = activeTransFilter === "ALL"
+        ? "btn-bouncy py-2 px-1.5 rounded-xl border-2 font-extrabold text-xs flex flex-col items-center justify-center transition-all bg-rose-500 text-white border-rose-600 shadow-md scale-105"
+        : "btn-bouncy py-2 px-1.5 rounded-xl border-2 font-extrabold text-xs flex flex-col items-center justify-center transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-300";
+
+      const topicPills = FULL_TRANSLATION_TOPICS.map((topic, tIdx) => {
+        const doneInTopic = topic.sentences.filter((_, sIdx) => transSentenceCompleted.has(`${tIdx}-${sIdx}`)).length;
+        const allDone = doneInTopic === topic.sentences.length;
+        const isCurrent = activeTransFilter === tIdx;
+
+        let cls = "btn-bouncy py-2 px-1.5 rounded-xl border-2 font-extrabold text-xs flex flex-col items-center justify-center transition-all ";
+        if (isCurrent) {
+          cls += "bg-rose-500 text-white border-rose-600 shadow-md scale-105";
+        } else if (allDone) {
+          cls += "bg-emerald-100 text-emerald-800 border-emerald-400";
+        } else if (doneInTopic > 0) {
+          cls += "bg-amber-50 text-amber-800 border-amber-300";
+        } else {
+          cls += "bg-slate-50 text-slate-600 border-slate-200 hover:border-rose-300";
+        }
+
+        return `
+          <button onclick="selectTransFilter(${tIdx})" class="${cls}" title="${topic.title}">
+            <span>${topic.emoji} #${topic.topicId}</span>
+            <span class="text-[10px] opacity-90">${doneInTopic}/${topic.sentences.length}</span>
+          </button>
+        `;
+      }).join("");
+
+      pillsContainer.innerHTML = `
+        <button onclick="selectTransFilter('ALL')" class="${allPillCls}" title="Show all ${allTotalCount} sentences">
+          <span>📚 All</span>
+          <span class="text-[10px] opacity-90">${allDoneTotal}/${allTotalCount}</span>
+        </button>
+      ` + topicPills;
+
+      const container = document.getElementById("translation-container");
+      const navFooter = document.getElementById("topic-nav-footer");
+
+      if (activeTransFilter === "ALL") {
+        document.getElementById("topic-progress-label").textContent =
+          `All 10 Conversations • ${allDoneTotal}/${allTotalCount} sentences done`;
+        if (navFooter) navFooter.classList.add("hidden");
+        container.innerHTML = FULL_TRANSLATION_TOPICS.map((topic, tIdx) => renderTopicBlock(topic, tIdx)).join("");
+      } else {
+        if (navFooter) navFooter.classList.remove("hidden");
+        const topic = FULL_TRANSLATION_TOPICS[activeTransFilter];
+        const topicDoneCount = topic.sentences.filter((_, sIdx) => transSentenceCompleted.has(`${activeTransFilter}-${sIdx}`)).length;
+        document.getElementById("topic-progress-label").textContent =
+          `${topic.title} • ${topicDoneCount}/${topic.sentences.length} sentences done`;
+        document.getElementById("bottom-topic-indicator").textContent =
+          `Topic ${topic.topicId} of 10 (${topicDoneCount}/${topic.sentences.length} done)`;
+        document.getElementById("btn-prev-topic").disabled = activeTransFilter === 0;
+        document.getElementById("btn-next-topic").disabled = activeTransFilter === FULL_TRANSLATION_TOPICS.length - 1;
+
+        container.innerHTML = renderTopicBlock(topic, activeTransFilter);
+      }
+    }
+
+    function checkFullSentenceTranslation(tIdx, sIdx) {
+      const topic = FULL_TRANSLATION_TOPICS[tIdx];
+      const sent = topic.sentences[sIdx];
+      const key = `${tIdx}-${sIdx}`;
+      const mode = transSentenceModes[key] || "tiles";
+      const fb = document.getElementById(`trans-fb-${key}`);
+
+      let userText = "";
+      if (mode === "tiles") {
+        const pool = transTilePools[key] || [];
+        userText = (transTileSelections[key] || []).map(pIdx => pool[pIdx].word).join(" ");
+      } else {
+        const inputEl = document.getElementById(`trans-input-${key}`);
+        userText = inputEl ? inputEl.value.trim() : "";
+      }
+
+      if (!userText) {
+        showToast(mode === "tiles" ? "Tap some word tiles first! 🧩" : "Type your English sentence first! ✍️", "💡");
+        return;
+      }
+
+      const normUser = normalizeEnglish(userText);
+      const normTarget = normalizeEnglish(sent.en);
+
+      const targetWords = normTarget.split(" ");
+      const userWords = normUser.split(" ");
+      const matchedCount = targetWords.filter(w => userWords.includes(w)).length;
+      const accuracy = matchedCount / targetWords.length;
+
+      fb.classList.remove("hidden");
+
+      if (normUser === normTarget || accuracy >= 0.85) {
+        if (!transSentenceCompleted.has(key)) {
+          transSentenceCompleted.add(key);
+          document.getElementById("trans-score").textContent = transSentenceCompleted.size;
+          addStars(2, "Sentence Translated!");
+        }
+        fb.className = "rounded-2xl p-4 text-sm sm:text-base space-y-2 bg-emerald-50 border-2 border-emerald-400 text-emerald-950";
+        fb.innerHTML = `
+          <div class="font-extrabold text-emerald-700 text-base">🎉 Spot on! You translated it accurately!</div>
+          <div>
+            <strong>🇬🇧 Exact English Sentence:</strong> "${sent.en}"
+            <button onclick="speakSentenceByIndices(${tIdx}, ${sIdx})" class="ml-2 bg-white px-2.5 py-1 rounded-lg border border-emerald-300 text-xs font-bold">🔊 Listen</button>
+          </div>
+        `;
+        speakText(sent.en);
+      } else {
+        fb.className = "rounded-2xl p-4 text-sm sm:text-base space-y-2 bg-amber-50 border-2 border-amber-300 text-amber-950";
+        fb.innerHTML = `
+          <div class="font-extrabold text-amber-800 text-base">💪 Almost there! You got ${Math.round(accuracy * 100)}% of the words right. Check the word order or missing words:</div>
+          <div class="text-xs sm:text-sm"><strong>Your sentence:</strong> "${userText}"</div>
+          <div class="pt-1 border-t border-amber-200">
+            <strong>📖 Target English:</strong> "${sent.en}"
+            <button onclick="speakSentenceByIndices(${tIdx}, ${sIdx})" class="ml-2 bg-white px-2.5 py-1 rounded-lg border border-amber-300 text-xs font-bold">🔊 Listen</button>
+          </div>
+        `;
+      }
+    }
+
+    function showFirstWordsHint(tIdx, sIdx) {
+      const sent = FULL_TRANSLATION_TOPICS[tIdx].sentences[sIdx];
+      const key = `${tIdx}-${sIdx}`;
+      const fb = document.getElementById(`trans-fb-${key}`);
+      const words = sent.en.split(" ");
+      const preview = words.slice(0, Math.min(4, Math.ceil(words.length / 2))).join(" ");
+
+      fb.classList.remove("hidden");
+      fb.className = "rounded-2xl p-3.5 text-sm sm:text-base bg-amber-50 border-2 border-amber-300 text-amber-950 font-bold";
+      fb.innerHTML = `💡 <strong>English Hint:</strong> It starts with <em>"${preview}..."</em> (${words.length} words total)`;
+    }
+
+    function revealFullSentenceTranslation(tIdx, sIdx) {
+      const sent = FULL_TRANSLATION_TOPICS[tIdx].sentences[sIdx];
+      const key = `${tIdx}-${sIdx}`;
+      const fb = document.getElementById(`trans-fb-${key}`);
+      fb.classList.remove("hidden");
+      fb.className = "rounded-2xl p-4 text-sm sm:text-base space-y-2 bg-sky-50 border-2 border-sky-300 text-sky-950";
+      fb.innerHTML = `
+        <div class="font-extrabold text-sky-800">📖 Exact English Sentence:</div>
+        <p class="font-bold text-base sm:text-lg text-slate-800">"${sent.en}"</p>
+      `;
+      speakText(sent.en);
+    }
+
+    // ---------------------------------------------------------
+    // STEP 5: AI CHAT BUDDY & CLIPBOARD COPY
+    // ---------------------------------------------------------
+    function renderWordBackpack() {
+      const container = document.getElementById("word-backpack-pills");
+      container.innerHTML = VOCAB_WORDS.map((v, idx) => `
+        <button onclick="speakVocabByIndex(${idx})" class="btn-bouncy bg-white hover:bg-amber-100 border border-amber-300 text-slate-800 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5">
+          <span>🔊</span>
+          <span>${v.word}</span>
+        </button>
+      `).join("");
+    }
+
+    function copyAIPrompt() {
+      const promptText = document.getElementById("ai-prompt-box").innerText;
+      const tempTextarea = document.createElement("textarea");
+      tempTextarea.value = promptText;
+      tempTextarea.style.position = "fixed";
+      tempTextarea.style.opacity = "0";
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand("copy");
+        document.getElementById("copy-icon").textContent = "✅";
+        document.getElementById("copy-text").textContent = "Copied! Ready to paste! 🎉";
+        document.getElementById("copy-success-banner").classList.remove("hidden");
+        showToast("Copied! Ready to paste into Gemini or ChatGPT! 🎉", "📋");
+        launchConfetti();
+      } catch (err) {
+        showToast("Select the text box and press Ctrl+C / Cmd+C to copy!", "📋");
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // PLAYFUL CONFETTI CELEBRATION ANIMATION
+    // ---------------------------------------------------------
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#FFD166", "#06D6A0", "#38BDF8", "#FF6B6B", "#A78BFA", "#F472B6"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3.5 + 2.5,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3
+      }));
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 140) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+  </script>
+</body>
+</html>
